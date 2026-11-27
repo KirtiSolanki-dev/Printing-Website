@@ -27,7 +27,7 @@ class PageController extends Controller
     {
         $this->view('pages/home', [
             'pageTitle' => 'Home | Indu Printers',
-            'pageCss' => 'css/index.css?v=4',
+            'pageCss' => 'css/index.css?v=5',
             'activePage' => 'home',
             'loadRemixIcon' => true,
             'showPreloader' => true,
