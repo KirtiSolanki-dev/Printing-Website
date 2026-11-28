@@ -3,11 +3,7 @@
 -- Database: indu_printers_db
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS `indu_printers_db`
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
 
-USE `indu_printers_db`;
 
 -- ------------------------------------------------------------
 -- 1. Admins Table (Authentication & Role Management)
