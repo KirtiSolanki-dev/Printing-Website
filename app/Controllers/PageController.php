@@ -30,7 +30,7 @@ class PageController extends Controller
 
         $this->view('pages/home', [
             'pageTitle' => 'Home | Indu Printers',
-            'pageCss' => 'css/index.css?v=10',
+            'pageCss' => 'css/index.css?v=13',
             'activePage' => 'home',
             'loadRemixIcon' => true,
             'showPreloader' => true,
@@ -80,7 +80,7 @@ class PageController extends Controller
     {
         $this->view('pages/contact', [
             'pageTitle' => 'Contact Us | Indu Printers',
-            'pageCss' => 'css/contact.css?v=10',
+            'pageCss' => 'css/contact.css?v=11',
             'activePage' => 'contact',
             'extraJs' => ['js/contact.js'],
             'preconnectMaps' => true,

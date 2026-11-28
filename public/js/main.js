@@ -58,38 +58,82 @@ document.addEventListener("DOMContentLoaded", () => {
     const preloader = document.getElementById("preloader");
     if (!preloader) return;
 
-    // Show only once per browser tab
+    // Skip immediately on normal navigation within the same browser tab
     if (sessionStorage.getItem("preloaderShown")) {
+        document.documentElement.classList.remove("preloader-active");
         preloader.remove();
         return;
     }
 
-    sessionStorage.setItem("preloaderShown", "true");
+    document.documentElement.classList.add("preloader-active");
 
-    const loadingText = document.getElementById("loading-text");
-    const messages = [
-        "Preparing Your Print Job...",
-        "Loading Premium Designs...",
-        "Applying CMYK Colors...",
-        "Calibrating Print Quality...",
-        "Ready To Print..."
-    ];
+    const progressFill = document.getElementById("loader-progress-fill");
+    const percentEl = document.getElementById("loading-percent");
+    const startTime = performance.now();
+    const minVisibleMs = 900;
 
-    let index = 0;
+    let currentProgress = 0;
+    let pageLoaded = document.readyState === "complete";
+    let finishStartTime = pageLoaded ? startTime : null;
+    let finishStartProgress = 0;
+    let completed = false;
 
-    const textInterval = setInterval(() => {
-        index++;
-        if (index < messages.length && loadingText) {
-            loadingText.textContent = messages[index];
+    window.addEventListener("load", () => {
+        pageLoaded = true;
+    }, { once: true });
+
+    function renderProgress(value) {
+        const clamped = Math.max(0, Math.min(100, value));
+        if (progressFill) {
+            progressFill.style.width = `${clamped.toFixed(1)}%`;
         }
-    }, 500);
+        if (percentEl) {
+            percentEl.textContent = String(Math.round(clamped));
+        }
+    }
 
-    setTimeout(() => {
-        clearInterval(textInterval);
+    function finishPreloader() {
+        if (completed) return;
+        completed = true;
+        renderProgress(100);
+        sessionStorage.setItem("preloaderShown", "true");
+        document.documentElement.classList.remove("preloader-active");
         preloader.classList.add("hide");
 
         setTimeout(() => {
             preloader.remove();
-        }, 700);
-    }, 2500);
+        }, 560);
+    }
+
+    function tick(now) {
+        const elapsed = now - startTime;
+
+        if (!pageLoaded || elapsed < minVisibleMs) {
+            // Smooth simulated progress capped at 92% until actual window.load completes
+            currentProgress = Math.min(92, 92 * (1 - Math.exp(-elapsed / 650)));
+            renderProgress(currentProgress);
+            requestAnimationFrame(tick);
+            return;
+        }
+
+        if (finishStartTime === null) {
+            finishStartTime = now;
+            finishStartProgress = currentProgress;
+        }
+
+        const finishElapsed = now - finishStartTime;
+        const finishDuration = 350;
+        const t = Math.min(finishElapsed / finishDuration, 1);
+        const eased = 1 - Math.pow(1 - t, 2);
+        currentProgress = finishStartProgress + (100 - finishStartProgress) * eased;
+        renderProgress(currentProgress);
+
+        if (t < 1) {
+            requestAnimationFrame(tick);
+        } else {
+            finishPreloader();
+        }
+    }
+
+    requestAnimationFrame(tick);
 });

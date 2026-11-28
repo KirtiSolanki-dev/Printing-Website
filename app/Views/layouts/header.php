@@ -3,7 +3,7 @@ $pageTitle = $pageTitle ?? 'Indu Printers';
 $pageCss = $pageCss ?? 'css/index.css';
 $activePage = $activePage ?? '';
 $loadRemixIcon = $loadRemixIcon ?? false;
-$showPreloader = $showPreloader ?? false;
+$showPreloader = $showPreloader ?? true;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -35,22 +35,33 @@ $showPreloader = $showPreloader ?? false;
 
     <!-- Page CSS -->
     <link rel="stylesheet" href="<?= htmlspecialchars($pageCss) ?>">
+<?php if ($showPreloader): ?>
+    <!-- Preloader CSS & Zero-Flicker Session Check -->
+    <link rel="stylesheet" href="css/preloader.css?v=3">
+    <script>
+        if (sessionStorage.getItem('preloaderShown')) {
+            document.documentElement.classList.add('preloader-skip');
+        } else {
+            document.documentElement.classList.add('preloader-active');
+        }
+    </script>
+<?php endif; ?>
 </head>
 
 <body>
 
 <?php if ($showPreloader): ?>
-    <!-- CMYK PRELOADER -->
-    <div id="preloader">
-        <div class="loader-content">
-            <div class="cmyk-loader">
-                <div class="ink cyan"></div>
-                <div class="ink magenta"></div>
-                <div class="ink yellow"></div>
-                <div class="ink black"></div>
+    <!-- INDU PRINTERS PRELOADER -->
+    <div id="preloader" role="status" aria-live="polite" aria-label="Loading Indu Printers">
+        <div class="loader-ambient-bg" aria-hidden="true"></div>
+        <div class="loader-stage">
+            <img src="assets/indu-printers-loader.png" alt="Indu Printers — A House of Quality Printing" class="loader-bg-img">
+            <div class="loader-progress-overlay">
+                <div class="loader-progress-track">
+                    <div class="loader-progress-fill" id="loader-progress-fill"></div>
+                </div>
+                <p id="loading-text">Loading... <span id="loading-percent">0</span>%</p>
             </div>
-            <h2 class="brand-name">INDU PRINTERS</h2>
-            <p id="loading-text">Preparing Your Print Job...</p>
         </div>
     </div>
 <?php endif; ?>

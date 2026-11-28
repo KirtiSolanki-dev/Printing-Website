@@ -45,23 +45,6 @@
                 <div class="info-card reveal">
 
                     <div class="info-icon">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-
-                    <h3>Visit Us</h3>
-
-                    <p>
-                        Near Head Post Office, Old Gajner Road / MG Road,<br>
-                        Bikaner, Rajasthan 334001
-                    </p>
-
-                </div>
-
-                <!-- CARD -->
-
-                <div class="info-card reveal">
-
-                    <div class="info-icon">
                         <i class="fa-solid fa-phone"></i>
                     </div>
 
@@ -85,6 +68,23 @@
 
                     <p>
                         indu.printersbkn@gmail.com
+                    </p>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="info-card reveal">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <h3>Visit Us</h3>
+
+                    <p>
+                        Near Head Post Office, Old Gajner Road / MG Road,<br>
+                        Bikaner, Rajasthan 334001
                     </p>
 
                 </div>
