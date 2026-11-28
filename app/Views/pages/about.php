@@ -175,6 +175,23 @@
                 <div class="feature-card reveal">
 
                     <div class="feature-icon">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+
+                    <h3>Affordable Pricing</h3>
+
+                    <p>
+                        Professional printing solutions at competitive
+                        prices.
+                    </p>
+
+                </div>
+
+
+                <!-- Feature 2 -->
+                <div class="feature-card reveal">
+
+                    <div class="feature-icon">
                         <i class="fa-solid fa-award"></i>
                     </div>
 
@@ -188,7 +205,7 @@
                 </div>
 
 
-                <!-- Feature 2 -->
+                <!-- Feature 3 -->
                 <div class="feature-card reveal">
 
                     <div class="feature-icon">
@@ -205,7 +222,7 @@
                 </div>
 
 
-                <!-- Feature 3 -->
+                <!-- Feature 4 -->
                 <div class="feature-card reveal">
 
                     <div class="feature-icon">
@@ -217,23 +234,6 @@
                     <p>
                         Sharp, vibrant CMYK color accuracy across every print
                         run and repeat order.
-                    </p>
-
-                </div>
-
-
-                <!-- Feature 4 -->
-                <div class="feature-card reveal">
-
-                    <div class="feature-icon">
-                        <i class="fa-solid fa-indian-rupee-sign"></i>
-                    </div>
-
-                    <h3>Affordable Pricing</h3>
-
-                    <p>
-                        Professional printing solutions at competitive
-                        prices.
                     </p>
 
                 </div>

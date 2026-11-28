@@ -23,6 +23,46 @@
 
     </section>
 
+    <!-- ===================================
+         CLIENT LIST MARQUEE
+    =================================== -->
+
+    <section class="clients-marquee-section">
+        <div class="clients-header">
+            <span class="clients-badge">TRUSTED BY 20,000+ CLIENTS SINCE 1994</span>
+            <h3>Powering Print for Leading Schools, Brands &amp; Businesses</h3>
+        </div>
+
+        <div class="clients-marquee">
+            <div class="clients-track">
+                <?php
+                $clientTags = [
+                    ['icon' => 'fa-solid fa-graduation-cap', 'label' => 'Schools &amp; Colleges'],
+                    ['icon' => 'fa-solid fa-box-open', 'label' => 'Bikaner Sweets &amp; Namkeen Brands'],
+                    ['icon' => 'fa-solid fa-newspaper', 'label' => 'Regional Newspapers &amp; Publishers'],
+                    ['icon' => 'fa-solid fa-building', 'label' => 'Corporate &amp; Industrial Houses'],
+                    ['icon' => 'fa-solid fa-store', 'label' => 'Retail Showrooms &amp; Jewellery'],
+                    ['icon' => 'fa-solid fa-book-open', 'label' => 'Coaching &amp; Educational Institutes'],
+                    ['icon' => 'fa-solid fa-hotel', 'label' => 'Hotels &amp; Hospitality'],
+                    ['icon' => 'fa-solid fa-heart-pulse', 'label' => 'Hospitals &amp; Clinics'],
+                    ['icon' => 'fa-solid fa-city', 'label' => 'Real Estate &amp; Builders'],
+                    ['icon' => 'fa-solid fa-calendar-check', 'label' => 'Events &amp; Exhibitions'],
+                ];
+                for ($loop = 0; $loop < 2; $loop++):
+                    foreach ($clientTags as $tag):
+                ?>
+                    <div class="client-tag" <?= $loop === 1 ? 'aria-hidden="true"' : '' ?>>
+                        <i class="<?= $tag['icon'] ?>"></i>
+                        <span><?= $tag['label'] ?></span>
+                    </div>
+                <?php
+                    endforeach;
+                endfor;
+                ?>
+            </div>
+        </div>
+    </section>
+
     <!-- about preview -->
 
     <section class="about">
@@ -209,54 +249,17 @@
             </p>
 
             <!-- PORTFOLIO GRID -->
-
             <div class="portfolio-grid">
-
-                <!-- PROJECT 1 -->
-
+                <?php foreach (($recentProjects ?? []) as $project): ?>
                 <div class="portfolio-card reveal">
-                    <img src="assets/hero-poster.webp.png" alt="Business Cards">
+                    <img src="<?= htmlspecialchars($project['image']) ?>" alt="<?= htmlspecialchars($project['alt']) ?>">
 
                     <div class="portfolio-content">
-                        <span>Business Branding</span>
-                        <h3>Premium Business Cards</h3>
+                        <span><?= htmlspecialchars($project['category']) ?></span>
+                        <h3><?= htmlspecialchars($project['title']) ?></h3>
                     </div>
                 </div>
-
-                <!-- PROJECT 2 -->
-
-                <div class="portfolio-card reveal">
-                    <img src="assets/ChatGPT Image Aug 25, 2026, 05_56_25 AM.png" alt="Brochure Printing">
-
-                    <div class="portfolio-content">
-                        <span>Marketing Materials</span>
-                        <h3>Brochure & Flyer Design</h3>
-                    </div>
-                </div>
-
-                <!-- PROJECT 3 -->
-
-                <div class="portfolio-card reveal">
-                    <img src="assets/about-printing.jpg.png" alt="Packaging">
-
-                    <div class="portfolio-content">
-                        <span>Packaging</span>
-                        <h3>Custom Product Packaging</h3>
-                    </div>
-                </div>
-
-                <!-- PROJECT 4 -->
-
-                <div class="portfolio-card reveal">
-                    <img src="assets/about-hero.jpg.png" alt="Large Format Printing">
-
-                    <div class="portfolio-content">
-                        <span>Large Format</span>
-                        <h3>Posters & Banners</h3>
-                    </div>
-                </div>
-
-
+                <?php endforeach; ?>
             </div>
 
             <!-- CTA -->

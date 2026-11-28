@@ -182,13 +182,13 @@
                 </div>
 
                 <div class="benefit-card reveal">
-                    <i class="fa-solid fa-truck-fast"></i>
-                    <h3>Fast Delivery</h3>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <h3>Affordable Pricing</h3>
                 </div>
 
                 <div class="benefit-card reveal">
-                    <i class="fa-solid fa-indian-rupee-sign"></i>
-                    <h3>Affordable Pricing</h3>
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h3>Fast Delivery</h3>
                 </div>
 
                 <div class="benefit-card reveal">

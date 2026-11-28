@@ -164,22 +164,22 @@
 
                     <div class="input-group">
                         <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            placeholder="Email Address"
-                            required
-                        >
-                    </div>
-
-                    <div class="input-group">
-                        <input
                             id="phone"
                             name="phone"
                             type="tel"
                             pattern="[6-9][0-9]{9}"
                             title="Enter a valid 10-digit Indian mobile number"
                             placeholder="Phone Number"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Email Address"
                             required
                         >
                     </div>
