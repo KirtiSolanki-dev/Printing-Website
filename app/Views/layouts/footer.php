@@ -85,7 +85,7 @@ $extraJs = $extraJs ?? [];
 
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=2"></script>
 <?php foreach ($extraJs as $script): ?>
     <script src="<?= htmlspecialchars($script) ?>"></script>
 <?php endforeach; ?>

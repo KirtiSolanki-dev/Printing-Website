@@ -37,7 +37,7 @@ $showPreloader = $showPreloader ?? true;
     <link rel="stylesheet" href="<?= htmlspecialchars($pageCss) ?>">
 <?php if ($showPreloader): ?>
     <!-- Preloader CSS & Zero-Flicker Session Check -->
-    <link rel="stylesheet" href="css/preloader.css?v=3">
+    <link rel="stylesheet" href="css/preloader.css?v=4">
     <script>
         if (sessionStorage.getItem('preloaderShown')) {
             document.documentElement.classList.add('preloader-skip');

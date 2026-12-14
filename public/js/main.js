@@ -54,7 +54,7 @@ window.addEventListener("scroll", () => {
 // INDU PRINTERS PRELOADER
 // ===================================
 
-document.addEventListener("DOMContentLoaded", () => {
+function initInduPreloader() {
     const preloader = document.getElementById("preloader");
     if (!preloader) return;
 
@@ -136,4 +136,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     requestAnimationFrame(tick);
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initInduPreloader);
+} else {
+    initInduPreloader();
+}
